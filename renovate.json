@@ -1,7 +1,24 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "extends": ["config:recommended"],
+  "vulnerabilityAlerts": {
+    "minimumReleaseAge": null
+  },
   "packageRules": [
+    {
+      "description": "Wait seven days before proposing NuGet updates",
+      "matchDatasources": ["nuget"],
+      "minimumReleaseAge": "7 days",
+      "minimumReleaseAgeBehaviour": "timestamp-required",
+      "internalChecksFilter": "strict"
+    },
+    {
+      "description": "Skip the release age check for OpenCvSharp packages from this project",
+      "matchDatasources": ["nuget"],
+      "matchPackageNames": ["OpenCvSharp*"],
+      "matchSourceUrls": ["https://github.com/shimat/opencvsharp", "https://github.com/shimat/opencvsharp.git"],
+      "minimumReleaseAge": null
+    },
     {
       "description": "Use even-numbered .NET LTS releases for official Docker images",
       "matchDatasources": ["docker"],
