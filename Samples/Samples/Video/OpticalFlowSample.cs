@@ -13,7 +13,7 @@ namespace SamplesCore;
 /// </summary>
 /// <remarks>https://docs.opencv.org/4.x/d4/dee/tutorial_optical_flow.html</remarks>
 [SampleCategory(SampleCategory.Video)]
-class OpticalFlowSample : ConsoleTestBase
+sealed class OpticalFlowSample : ConsoleTestBase
 {
     private static readonly TermCriteria Criteria =
         new(CriteriaTypes.Eps | CriteriaTypes.Count, 10, 0.03);

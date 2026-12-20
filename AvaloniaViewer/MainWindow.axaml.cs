@@ -1,6 +1,6 @@
 using System;
 using System.Diagnostics;
-using System.Linq;
+using System.Globalization;
 using Avalonia.Controls;
 using Avalonia.Controls.Primitives;
 using Avalonia.Input;
@@ -14,7 +14,7 @@ using AvaRect = Avalonia.Rect;
 
 namespace AvaloniaViewer;
 
-public partial class MainWindow : Avalonia.Controls.Window
+public sealed partial class MainWindow : Avalonia.Controls.Window, IDisposable
 {
     private enum DragMode
     {
@@ -55,14 +55,16 @@ public partial class MainWindow : Avalonia.Controls.Window
         // (triggered from LoadImage) is a no-op; retry once real bounds are available.
         Opened += (_, _) => FitToWindow();
 
-        Closing += (_, _) =>
-        {
-            sourceColor.Dispose();
-            sourceGray.Dispose();
-            edges.Dispose();
-            beforeBitmap?.Dispose();
-            afterBitmap?.Dispose();
-        };
+        Closed += (_, _) => Dispose();
+    }
+
+    public void Dispose()
+    {
+        sourceColor.Dispose();
+        sourceGray.Dispose();
+        edges.Dispose();
+        beforeBitmap?.Dispose();
+        afterBitmap?.Dispose();
     }
 
     private void LoadImage(string path)
@@ -180,13 +182,12 @@ public partial class MainWindow : Avalonia.Controls.Window
             ],
         });
 
-        var file = files.FirstOrDefault();
-        if (file is null)
+        if (files.Count == 0)
         {
             return;
         }
 
-        LoadImage(file.Path.LocalPath);
+        LoadImage(files[0].Path.LocalPath);
     }
 
     private AvaPoint ScreenToImage(AvaPoint screenPoint) => new(
@@ -211,7 +212,7 @@ public partial class MainWindow : Avalonia.Controls.Window
 
         PixelPosText.Text = $"({x}, {y})";
         PixelColorText.Text = $"B={color.Item0} G={color.Item1} R={color.Item2}";
-        PixelEdgeText.Text = edgeValue.ToString();
+        PixelEdgeText.Text = edgeValue.ToString(CultureInfo.CurrentCulture);
     }
 
     private void OnViewerPointerPressed(object? sender, PointerPressedEventArgs e)

@@ -4,7 +4,7 @@ using System.Diagnostics;
 
 namespace Samples.Windows;
 
-internal class WindowGUISample : ISample
+internal sealed class WindowGUISample : ISample
 {
     public void Run()
     {

@@ -10,7 +10,7 @@ namespace SamplesCore;
 /// Retrieves keypoints using the StarDetector algorithm.
 /// </summary>
 [SampleCategory(SampleCategory.Features2D)]
-class StarDetectorSample : ConsoleTestBase
+sealed class StarDetectorSample : ConsoleTestBase
 {
     public override void RunTest(DisplayHelper display)
     {

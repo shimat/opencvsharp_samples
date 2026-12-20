@@ -10,7 +10,7 @@ namespace SamplesCore;
 /// </summary>
 /// <remarks>https://docs.opencv.org/4.x/d8/d83/tutorial_py_grabcut.html</remarks>
 [SampleCategory(SampleCategory.ImgProc)]
-class GrabCutSample : ConsoleTestBase
+sealed class GrabCutSample : ConsoleTestBase
 {
     public override void RunTest(DisplayHelper display)
     {

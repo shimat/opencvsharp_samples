@@ -10,7 +10,7 @@ namespace SamplesCore;
 ///
 /// </summary>
 [SampleCategory(SampleCategory.Core)]
-class MatOperations : ConsoleTestBase
+sealed class MatOperations : ConsoleTestBase
 {
     public override void RunTest(DisplayHelper display)
     {
@@ -75,7 +75,8 @@ class MatOperations : ConsoleTestBase
     {
         using var src = Cv2.ImRead(ImagePath.Fruits);
 
-        var srcRows = src.AsRows<Vec3b>();
+        using var srcView = src.AsView<Vec3b>();
+        var srcRows = srcView.AsRows();
         for (int i = 0; i < 200; i++)
         {
             int c1 = Random.Shared.Next(100, 400);

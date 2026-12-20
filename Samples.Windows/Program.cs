@@ -2,13 +2,12 @@ using System;
 
 namespace Samples.Windows;
 
-class Program
+static class Program
 {
     [STAThread]
     static void Main(string[] args)
     {
-        ISample sample =
-            new MatToWriteableBitmap();
+        var sample = new MatToWriteableBitmap();
 
         sample.Run();
     }

@@ -14,12 +14,12 @@ namespace SamplesCore;
 /// </summary>
 /// <remarks>https://docs.opencv.org/4.x/d4/d94/tutorial_camera_calibration.html</remarks>
 [SampleCategory(SampleCategory.Calib3D)]
-class CameraCalibrationSample : ConsoleTestBase
+sealed class CameraCalibrationSample : ConsoleTestBase
 {
     private static readonly Size PatternSize = new(9, 6);
 
     private static readonly string[] ImagePaths = Enumerable.Range(1, 13)
-        .Select(i => string.Format(ImagePath.CalibrationLeft, i))
+        .Select(ImagePath.CalibrationLeft)
         .ToArray();
 
     public override void RunTest(DisplayHelper display)

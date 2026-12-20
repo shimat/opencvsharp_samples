@@ -11,7 +11,7 @@ namespace SamplesCore;
 /// </summary>
 /// <remarks>https://docs.opencv.org/4.x/d2/d0a/tutorial_introduction_to_tracker.html</remarks>
 [SampleCategory(SampleCategory.Video)]
-class ObjectTrackingSample : ConsoleTestBase
+sealed class ObjectTrackingSample : ConsoleTestBase
 {
     // Bounding box around the puppy in the first frame
     private static readonly Rect InitialBox = new(300, 150, 180, 200);

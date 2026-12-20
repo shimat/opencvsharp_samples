@@ -12,7 +12,7 @@ namespace SamplesCore;
 /// gives a recognizable reconstruction.
 /// </summary>
 [SampleCategory(SampleCategory.Core)]
-class DctSample : ConsoleTestBase
+sealed class DctSample : ConsoleTestBase
 {
     public override void RunTest(DisplayHelper display)
     {

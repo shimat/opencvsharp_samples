@@ -1,0 +1,5 @@
+<Project>
+  <PropertyGroup>
+    <AnalysisMode>recommended</AnalysisMode>
+  </PropertyGroup>
+</Project>

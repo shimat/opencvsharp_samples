@@ -9,7 +9,7 @@ namespace SamplesCore;
 /// Maximally Stable Extremal Regions
 /// </summary>
 [SampleCategory(SampleCategory.Features2D)]
-class MSERSample : ConsoleTestBase
+sealed class MSERSample : ConsoleTestBase
 {
     public override void RunTest(DisplayHelper display)
     {
@@ -28,7 +28,7 @@ class MSERSample : ConsoleTestBase
     /// </summary>
     /// <param name="gray"></param>
     /// <param name="dst"></param>
-    private void CppStyleMSER(Mat gray, Mat dst)
+    private static void CppStyleMSER(Mat gray, Mat dst)
     {
         using MSER mser = MSER.Create();
         mser.DetectRegions(gray, out Point[][] contours, out _);

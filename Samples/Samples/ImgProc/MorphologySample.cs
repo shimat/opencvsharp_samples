@@ -9,7 +9,7 @@ namespace SamplesCore;
 ///
 /// </summary>
 [SampleCategory(SampleCategory.ImgProc)]
-class MorphologySample : ConsoleTestBase
+sealed class MorphologySample : ConsoleTestBase
 {
     public override void RunTest(DisplayHelper display)
     {
@@ -18,7 +18,7 @@ class MorphologySample : ConsoleTestBase
         using var dilate1 = new Mat();
         using var dilate2 = new Mat();
         byte[] kernelValues = [0, 1, 0, 1, 1, 1, 0, 1, 0]; // cross (+)
-        using var kernel = Mat.FromPixelData(3, 3, MatType.CV_8UC1, kernelValues);
+        using var kernel = Mat.WrapPixelData(3, 3, MatType.CV_8UC1, kernelValues);
 
         // Binarize
         Cv2.Threshold(gray, binary, 0, 255, ThresholdTypes.Otsu);

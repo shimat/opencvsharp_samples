@@ -9,12 +9,10 @@ namespace SampleBase.Console;
 public class ConsoleTestManager
 {
     private readonly List<ITestBase> tests = [];
-    private readonly ConsoleMessagePrinter msgPrinter;
     private readonly bool isHeadless;
 
     public ConsoleTestManager(bool isHeadless = false)
     {
-        msgPrinter = new ConsoleMessagePrinter();
         this.isHeadless = isHeadless;
     }
 
@@ -44,7 +42,7 @@ public class ConsoleTestManager
 
     public virtual void ShowTestNames()
     {
-        msgPrinter.PrintLine();
+        ConsoleMessagePrinter.PrintLine();
         int testNumber = 1;
         SampleCategory? currentCategory = null;
         foreach (var x in tests)
@@ -52,16 +50,16 @@ public class ConsoleTestManager
             var category = TestDiscovery.GetCategory(x);
             if (category != currentCategory)
             {
-                msgPrinter.PrintInfo($"[{category}]");
+                ConsoleMessagePrinter.PrintInfo($"[{category}]");
                 currentCategory = category;
             }
 
             string name = GetNameOfTest(x);
-            msgPrinter.PrintInfo($"  {testNumber} {name}");
+            ConsoleMessagePrinter.PrintInfo($"  {testNumber} {name}");
             testNumber++;
 
         };
-        msgPrinter.PrintLine();
+        ConsoleMessagePrinter.PrintLine();
     }
 
     #region ShowTestEntrance
@@ -83,7 +81,7 @@ public class ConsoleTestManager
     /// </summary>
     private string? PrintNamesAndRead()
     {
-        msgPrinter.PrintSuccess(
+        ConsoleMessagePrinter.PrintSuccess(
             $"Please enter a number to select the test to run.{Environment.NewLine}Enter {exitCode} to exit, Enter {inputClear} to clear history, Enter {inputHelp} to show help info.");
         ShowTestNames();
         return System.Console.ReadLine();
@@ -93,9 +91,9 @@ public class ConsoleTestManager
     /// Output error message and re-read input
     /// </summary>
     /// <param name="message"></param>
-    private string? PrintErrorAndRead(string message)
+    private static string? PrintErrorAndRead(string message)
     {
-        msgPrinter.PrintError(message);
+        ConsoleMessagePrinter.PrintError(message);
         return System.Console.ReadLine();
     }
 
@@ -115,7 +113,7 @@ public class ConsoleTestManager
             if (input is null)
                 break;
 
-            if (input.ToLower() == inputClear)
+            if (input.Equals(inputClear, StringComparison.OrdinalIgnoreCase))
             {
                 // Console.Clear() throws when stdout is redirected (e.g. piped/CI).
                 if (!System.Console.IsOutputRedirected)
@@ -123,9 +121,9 @@ public class ConsoleTestManager
                 input = PrintNamesAndRead();
                 continue;
             }
-            if (input.ToLower() == inputHelp)
+            if (input.Equals(inputHelp, StringComparison.OrdinalIgnoreCase))
             {
-                msgPrinter.PrintSuccess(helpMessage);
+                ConsoleMessagePrinter.PrintSuccess(helpMessage);
                 input = PrintNamesAndRead();
                 continue;
             }
@@ -141,7 +139,7 @@ public class ConsoleTestManager
                 }
                 var test = tests[number - 1];
                 var testName = GetNameOfTest(test);
-                msgPrinter.PrintSuccess($"{testName} start executing...");
+                ConsoleMessagePrinter.PrintSuccess($"{testName} start executing...");
 
                 var display = new DisplayHelper(testName, isHeadless);
                 try
@@ -149,12 +147,12 @@ public class ConsoleTestManager
                     var watch = Stopwatch.StartNew();
                     test.RunTest(display);
                     watch.Stop();
-                    msgPrinter.PrintSuccess($"{testName} completed, time cost:{watch.ElapsedMilliseconds}ms\n");
+                    ConsoleMessagePrinter.PrintSuccess($"{testName} completed, time cost:{watch.ElapsedMilliseconds}ms\n");
                 }
                 catch (Exception ex)
                 {
-                    msgPrinter.PrintError(ex.Message);
-                    msgPrinter.PrintError(ex.StackTrace ?? "");
+                    ConsoleMessagePrinter.PrintError(ex.Message);
+                    ConsoleMessagePrinter.PrintError(ex.StackTrace ?? "");
                 }
                 finally
                 {

@@ -12,7 +12,7 @@ namespace SamplesCore;
 /// Retrieves keypoints using the KAZE and AKAZE algorithm.
 /// </summary>
 [SampleCategory(SampleCategory.Features2D)]
-internal class KAZESample : ConsoleTestBase
+internal sealed class KAZESample : ConsoleTestBase
 {
     public override void RunTest(DisplayHelper display)
     {

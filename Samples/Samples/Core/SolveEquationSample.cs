@@ -10,7 +10,7 @@ namespace SamplesCore;
 ///
 /// </summary>
 [SampleCategory(SampleCategory.Core)]
-class SolveEquationSample : ConsoleTestBase
+sealed class SolveEquationSample : ConsoleTestBase
 {
     public override void RunTest(DisplayHelper display)
     {
@@ -21,7 +21,7 @@ class SolveEquationSample : ConsoleTestBase
     /// <summary>
     /// Solve equation AX = Y
     /// </summary>
-    private void ByMat()
+    private static void ByMat()
     {
         // x + y = 10
         // 2x + 3y = 26
@@ -31,8 +31,8 @@ class SolveEquationSample : ConsoleTestBase
                           {2, 3}};
         double[] yv = [10, 26];
 
-        using var a = Mat.FromPixelData(2, 2, MatType.CV_64FC1, av);
-        using var y = Mat.FromPixelData(2, 1, MatType.CV_64FC1, yv);
+        using var a = Mat.WrapPixelData(2, 2, MatType.CV_64FC1, av);
+        using var y = Mat.WrapPixelData(2, 1, MatType.CV_64FC1, yv);
         using var x = new Mat();
 
         Cv2.Solve(a, y, x, DecompTypes.LU);
@@ -44,7 +44,7 @@ class SolveEquationSample : ConsoleTestBase
     /// <summary>
     /// Solve equation AX = Y
     /// </summary>
-    private void ByNormalArray()
+    private static void ByNormalArray()
     {
         // x + y = 10
         // 2x + 3y = 26

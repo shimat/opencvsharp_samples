@@ -10,7 +10,7 @@ namespace SamplesCore;
 /// for C++ cv::Mat testing
 /// </summary>
 [SampleCategory(SampleCategory.Core)]
-class MDSSample : ConsoleTestBase
+sealed class MDSSample : ConsoleTestBase
 {
     /// <summary>
     /// Distance among 10 American cities
@@ -48,12 +48,12 @@ class MDSSample : ConsoleTestBase
     {
         // creates distance matrix
         int size = CityDistance.GetLength(0);
-        var t = Mat.FromPixelData(size, size, MatType.CV_64FC1, CityDistance);
+        using var distances = Mat.WrapPixelData(size, size, MatType.CV_64FC1, CityDistance);
         // adds Torgerson's additive constant to t
-        double torgarson = Torgerson(t);
-        t += new Scalar(torgarson);
+        double torgarson = Torgerson(distances);
+        using var adjusted = (distances + new Scalar(torgarson)).ToMat();
         // squares all elements of t
-        t = t.Mul(t);
+        using var t = adjusted.Mul(adjusted).ToMat();
 
         // centering matrix G
         using var g = CenteringMatrix(size);
@@ -79,7 +79,8 @@ class MDSSample : ConsoleTestBase
         // multiplies sqrt(eigenvalue) by eigenvector
         using var result = vectors.RowRange(0, 2);
         {
-            var resultRows = result.AsRows<double>();
+            using var resultView = result.AsView<double>();
+            var resultRows = resultView.AsRows();
             int rows = result.Rows;
             int cols = result.Cols;
             for (int r = 0; r < rows; r++)
@@ -97,7 +98,8 @@ class MDSSample : ConsoleTestBase
         // opens a window
         using (Mat img = Mat.Zeros(600, 800, MatType.CV_8UC3))
         {
-            var resultRows = result.AsRows<double>();
+            using var resultView = result.AsView<double>();
+            var resultRows = resultView.AsRows();
             for (int c = 0; c < size; c++)
             {
                 double x = resultRows[0][c];
@@ -130,7 +132,8 @@ class MDSSample : ConsoleTestBase
         // Additive constant from triangular inequality
         double c1 = 0;
 
-        var matRows = mat.AsRows<double>();
+        using var matView = mat.AsView<double>();
+        var matRows = matView.AsRows();
         for (int i = 0; i < n; i++)
         {
             for (int j = 0; j < n; j++)

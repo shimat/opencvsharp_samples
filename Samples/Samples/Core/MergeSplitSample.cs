@@ -9,7 +9,7 @@ namespace SamplesCore;
 ///
 /// </summary>
 [SampleCategory(SampleCategory.Core)]
-class MergeSplitSample : ConsoleTestBase
+sealed class MergeSplitSample : ConsoleTestBase
 {
     public override void RunTest(DisplayHelper display)
     {

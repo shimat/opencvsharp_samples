@@ -9,7 +9,7 @@ namespace SamplesCore;
 /// cv::seamlessClone
 /// </summary>
 [SampleCategory(SampleCategory.Photo)]
-class SeamlessClone : ConsoleTestBase
+sealed class SeamlessClone : ConsoleTestBase
 {
     public override void RunTest(DisplayHelper display)
     {

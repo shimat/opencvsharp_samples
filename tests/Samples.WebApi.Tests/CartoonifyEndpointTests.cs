@@ -14,7 +14,7 @@ public class CartoonifyEndpointTests : IClassFixture<WebApplicationFactory<Progr
     }
 
     [Fact]
-    public async Task Cartoonify_WithoutUpload_ReturnsPngOfDefaultImage()
+    public async Task CartoonifyWithoutUploadReturnsPngOfDefaultImage()
     {
         var cancellationToken = TestContext.Current.CancellationToken;
         using var client = _factory.CreateClient();
@@ -28,7 +28,7 @@ public class CartoonifyEndpointTests : IClassFixture<WebApplicationFactory<Progr
     }
 
     [Fact]
-    public async Task FrameAnalysis_WithoutUpload_ReturnsAtLeastOneFrame()
+    public async Task FrameAnalysisWithoutUploadReturnsAtLeastOneFrame()
     {
         var cancellationToken = TestContext.Current.CancellationToken;
         using var client = _factory.CreateClient();

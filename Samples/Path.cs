@@ -16,7 +16,8 @@ public static class ImagePath
     public const string Penguin2 = "Data/Image/penguin2.png";
     public const string Distortion = "Data/Image/Calibration/01.jpg";
     public const string Calibration = "Data/Image/Calibration/{0:D2}.jpg";
-    public const string CalibrationLeft = "Data/Image/Calibration/left{0:D2}.jpg";
+    public static string CalibrationLeft(int index) =>
+        System.FormattableString.Invariant($"Data/Image/Calibration/left{index:D2}.jpg");
     public const string SurfBox = "Data/Image/box.png";
     public const string SurfBoxinscene = "Data/Image/box_in_scene.png";
     public const string TsukubaLeft = "Data/Image/tsukuba_left.png";

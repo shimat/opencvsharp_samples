@@ -1,7 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Runtime.InteropServices;
 using OpenCvSharp;
 using OpenCvSharp.XFeatures2D;
 using SampleBase;
@@ -14,7 +13,7 @@ namespace SamplesCore;
 /// https://github.com/shimat/opencvsharp/issues/176
 /// </summary>
 [SampleCategory(SampleCategory.Features2D)]
-class KAZESample2 : ConsoleTestBase
+sealed class KAZESample2 : ConsoleTestBase
 {
     public static Point2d Point2fToPoint2d(Point2f pf) => new((int)pf.X, (int)pf.Y);
 
@@ -41,7 +40,8 @@ class KAZESample2 : ConsoleTestBase
         var scene = new List<Point2f>();
         var goodMatchesList = new List<DMatch>();
         //iterate through the mask only pulling out nonzero items because they're matches
-        var maskRows2 = mask.AsRows<byte>();
+        using var maskView = mask.AsView<byte>();
+        var maskRows2 = maskView.AsRows();
         int maskRows = mask.Rows;
         for (int i = 0; i < maskRows; i++)
         {
@@ -107,8 +107,7 @@ class KAZESample2 : ConsoleTestBase
         int idx = 0;
         int nonZeroCount = 0;
         byte[] maskMat = new byte[mask.Rows];
-        GCHandle maskHandle = GCHandle.Alloc(maskMat, GCHandleType.Pinned);
-        using (Mat m = Mat.FromPixelData(mask.Rows, 1, MatType.CV_8U, maskHandle.AddrOfPinnedObject()))
+        using (Mat m = Mat.WrapPixelData(mask.Rows, 1, MatType.CV_8U, maskMat))
         {
             mask.CopyTo(m);
             List<float> logScale = [];
@@ -174,7 +173,6 @@ class KAZESample2 : ConsoleTestBase
             }
             m.CopyTo(mask);
         }
-        maskHandle.Free();
 
         return nonZeroCount;
     }
@@ -182,8 +180,7 @@ class KAZESample2 : ConsoleTestBase
     private static void VoteForUniqueness(DMatch[][] matches, Mat mask, float uniqnessThreshold = 0.80f)
     {
         var maskData = new byte[matches.Length];
-        var maskHandle = GCHandle.Alloc(maskData, GCHandleType.Pinned);
-        using (var m = Mat.FromPixelData(matches.Length, 1, MatType.CV_8U, maskHandle.AddrOfPinnedObject()))
+        using (var m = Mat.WrapPixelData(matches.Length, 1, MatType.CV_8U, maskData))
         {
             mask.CopyTo(m);
             for (int i = 0; i < matches.Length; i++)
@@ -196,6 +193,5 @@ class KAZESample2 : ConsoleTestBase
             }
             m.CopyTo(mask);
         }
-        maskHandle.Free();
     }
 }

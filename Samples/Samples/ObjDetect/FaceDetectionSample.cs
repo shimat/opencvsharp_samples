@@ -10,7 +10,7 @@ namespace SamplesCore;
 /// http://docs.opencv.org/doc/tutorials/objdetect/cascade_classifier/cascade_classifier.html
 /// </summary>
 [SampleCategory(SampleCategory.ObjDetect)]
-class FaceDetectionSample : ConsoleTestBase
+sealed class FaceDetectionSample : ConsoleTestBase
 {
     public override void RunTest(DisplayHelper display)
     {
@@ -30,7 +30,7 @@ class FaceDetectionSample : ConsoleTestBase
     /// </summary>
     /// <param name="cascade"></param>
     /// <returns></returns>
-    private Mat DetectFace(CascadeClassifier cascade)
+    private static Mat DetectFace(CascadeClassifier cascade)
     {
         using var src = new Mat(ImagePath.Yalta, ImreadModes.Color);
         using var gray = new Mat();
