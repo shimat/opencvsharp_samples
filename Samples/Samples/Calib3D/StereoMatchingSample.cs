@@ -10,7 +10,7 @@ namespace SamplesCore;
 /// </summary>
 /// <remarks>https://docs.opencv.org/4.x/dd/d53/tutorial_py_depthmap.html</remarks>
 [SampleCategory(SampleCategory.Calib3D)]
-class StereoMatchingSample : ConsoleTestBase
+sealed class StereoMatchingSample : ConsoleTestBase
 {
     public override void RunTest(DisplayHelper display)
     {

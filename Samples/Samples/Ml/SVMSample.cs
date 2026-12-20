@@ -11,7 +11,7 @@ namespace SamplesCore;
 /// </summary>
 /// <remarks>http://opencv.jp/sample/svm.html#svm</remarks>
 [SampleCategory(SampleCategory.Ml)]
-internal class SVMSample : ConsoleTestBase
+internal sealed class SVMSample : ConsoleTestBase
 {
     private static double Function(double x)
     {
@@ -51,11 +51,11 @@ internal class SVMSample : ConsoleTestBase
         display.Show(("pointsPlot", pointsPlot));
 
         // Train
-        var dataMat = Mat.FromPixelData(points.Length, 2, MatType.CV_32FC1, points);
-        var resMat = Mat.FromPixelData(responses.Length, 1, MatType.CV_32SC1, responses);
+        using var trainingData = Mat.WrapPixelData(points.Length, 2, MatType.CV_32FC1, points);
+        using var resMat = Mat.WrapPixelData(responses.Length, 1, MatType.CV_32SC1, responses);
         using var svm = SVM.Create();
         // normalize data
-        dataMat /= 300.0;
+        using var dataMat = (trainingData / 300.0).ToMat();
 
         // SVM parameters
         svm.Type = SVM.Types.CSvc;
@@ -77,7 +77,7 @@ internal class SVMSample : ConsoleTestBase
             for (int y = 0; y < 300; y++)
             {
                 float[] sample = [x / 300f, y / 300f];
-                using var sampleMat = Mat.FromPixelData(1, 2, MatType.CV_32FC1, sample);
+                using var sampleMat = Mat.WrapPixelData(1, 2, MatType.CV_32FC1, sample);
                 int ret = (int)svm.Predict(sampleMat);
                 var plotRect = new Rect(x, 300 - y, 1, 1);
                 Scalar? color = ret switch

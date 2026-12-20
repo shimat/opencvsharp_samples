@@ -10,7 +10,7 @@ namespace SamplesCore;
 /// Retrieves keypoints using the FREAK algorithm.
 /// </summary>
 [SampleCategory(SampleCategory.Features2D)]
-class FREAKSample : ConsoleTestBase
+sealed class FREAKSample : ConsoleTestBase
 {
     public override void RunTest(DisplayHelper display)
     {

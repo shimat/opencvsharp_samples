@@ -10,7 +10,7 @@ namespace SamplesCore;
 ///
 /// </summary>
 [SampleCategory(SampleCategory.Core)]
-class NormalArrayOperations : ConsoleTestBase
+sealed class NormalArrayOperations : ConsoleTestBase
 {
     public override void RunTest(DisplayHelper display)
     {
@@ -22,7 +22,7 @@ class NormalArrayOperations : ConsoleTestBase
     /// <summary>
     /// Run thresholding to byte array 
     /// </summary>
-    private void Threshold1()
+    private static void Threshold1()
     {
         const int T = 3;
         const int Max = 5;
@@ -42,7 +42,7 @@ class NormalArrayOperations : ConsoleTestBase
     /// <summary>
     /// Run thresholding to short array 
     /// </summary>
-    private void Threshold2()
+    private static void Threshold2()
     {
         const int T = 150;
         const int Max = 250;
@@ -62,7 +62,7 @@ class NormalArrayOperations : ConsoleTestBase
     /// <summary>
     /// Run thresholding to struct array 
     /// </summary>
-    private void Threshold3()
+    private static void Threshold3()
     {
         const double T = 2000;
         const double Max = 5000;

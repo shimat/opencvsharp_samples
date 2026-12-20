@@ -7,7 +7,7 @@ using SampleBase.Interfaces;
 namespace SamplesCore;
 
 [SampleCategory(SampleCategory.Dnn)]
-class DnnSuperresSample : ConsoleTestBase
+sealed class DnnSuperresSample : ConsoleTestBase
 {
     // https://github.com/opencv/opencv_extra/blob/5.1.0/testdata/cv/dnn_superres/FSRCNN_x3.onnx
     private const string ModelFileName = "Data/Model/FSRCNN_x3.onnx";

@@ -9,7 +9,7 @@ using SampleBase.Interfaces;
 namespace SamplesCore;
 
 [SampleCategory(SampleCategory.ImgProc)]
-internal class BinarizerSample : ConsoleTestBase
+internal sealed class BinarizerSample : ConsoleTestBase
 {
     public override void RunTest(DisplayHelper display)
     {

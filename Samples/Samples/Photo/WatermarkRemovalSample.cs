@@ -18,7 +18,7 @@ namespace SamplesCore;
 /// what to do with the mask once you have it.
 /// </remarks>
 [SampleCategory(SampleCategory.Photo)]
-class WatermarkRemovalSample : ConsoleTestBase
+sealed class WatermarkRemovalSample : ConsoleTestBase
 {
     public override void RunTest(DisplayHelper display)
     {

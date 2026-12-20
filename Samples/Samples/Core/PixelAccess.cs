@@ -11,7 +11,7 @@ namespace SamplesCore;
 /// Swaps B for R
 /// </summary>
 [SampleCategory(SampleCategory.Core)]
-class PixelAccess : ConsoleTestBase
+sealed class PixelAccess : ConsoleTestBase
 {
     public override void RunTest(DisplayHelper display)
     {

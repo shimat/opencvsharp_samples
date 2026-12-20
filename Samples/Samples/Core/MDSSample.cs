@@ -10,7 +10,7 @@ namespace SamplesCore;
 /// for C++ cv::Mat testing
 /// </summary>
 [SampleCategory(SampleCategory.Core)]
-class MDSSample : ConsoleTestBase
+sealed class MDSSample : ConsoleTestBase
 {
     /// <summary>
     /// Distance among 10 American cities
@@ -48,12 +48,12 @@ class MDSSample : ConsoleTestBase
     {
         // creates distance matrix
         int size = CityDistance.GetLength(0);
-        var t = Mat.FromPixelData(size, size, MatType.CV_64FC1, CityDistance);
+        using var distances = Mat.WrapPixelData(size, size, MatType.CV_64FC1, CityDistance);
         // adds Torgerson's additive constant to t
-        double torgarson = Torgerson(t);
-        t += new Scalar(torgarson);
+        double torgarson = Torgerson(distances);
+        using var adjusted = (distances + new Scalar(torgarson)).ToMat();
         // squares all elements of t
-        t = t.Mul(t);
+        using var t = adjusted.Mul(adjusted).ToMat();
 
         // centering matrix G
         using var g = CenteringMatrix(size);

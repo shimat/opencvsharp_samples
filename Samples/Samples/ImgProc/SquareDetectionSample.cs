@@ -14,7 +14,7 @@ namespace SamplesCore;
 /// </summary>
 /// <remarks>https://github.com/opencv/opencv/blob/4.x/samples/cpp/squares.cpp</remarks>
 [SampleCategory(SampleCategory.ImgProc)]
-class SquareDetectionSample : ConsoleTestBase
+sealed class SquareDetectionSample : ConsoleTestBase
 {
     private const int Thresh = 50;
     private const int Levels = 11;

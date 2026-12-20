@@ -11,7 +11,7 @@ namespace SamplesCore;
 /// </summary>
 /// <remarks>http://opencv.jp/sample/special_transforms.html#hough_line</remarks>
 [SampleCategory(SampleCategory.ImgProc)]
-class HoughLinesSample : ConsoleTestBase
+sealed class HoughLinesSample : ConsoleTestBase
 {
     public override void RunTest(DisplayHelper display)
     {
@@ -21,7 +21,7 @@ class HoughLinesSample : ConsoleTestBase
     /// <summary>
     /// sample of new C++ style wrapper
     /// </summary>
-    private void SampleCpp(DisplayHelper display)
+    private static void SampleCpp(DisplayHelper display)
     {
         // (1) Load the image
         using var imgGray = new Mat(ImagePath.Goryokaku, ImreadModes.Grayscale);

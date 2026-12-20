@@ -8,7 +8,7 @@ namespace SamplesCore;
 ///
 /// </summary>
 [SampleCategory(SampleCategory.Video)]
-class CameraCaptureSample : ConsoleTestBase
+sealed class CameraCaptureSample : ConsoleTestBase
 {
     public override void RunTest(DisplayHelper display)
     {

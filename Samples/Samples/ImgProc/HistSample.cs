@@ -10,7 +10,7 @@ namespace SamplesCore;
 /// http://book.mynavi.jp/support/pc/opencv2/c3/opencv_img.html
 /// </summary>
 [SampleCategory(SampleCategory.ImgProc)]
-class HistSample : ConsoleTestBase
+sealed class HistSample : ConsoleTestBase
 {
     public override void RunTest(DisplayHelper display)
     {

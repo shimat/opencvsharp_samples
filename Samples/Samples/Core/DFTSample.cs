@@ -10,7 +10,7 @@ namespace SamplesCore;
 /// http://stackoverflow.com/questions/19761526/how-to-do-inverse-dft-in-opencv
 /// </summary>
 [SampleCategory(SampleCategory.Core)]
-class DFTSample : ConsoleTestBase
+sealed class DFTSample : ConsoleTestBase
 {
     public override void RunTest(DisplayHelper display)
     {

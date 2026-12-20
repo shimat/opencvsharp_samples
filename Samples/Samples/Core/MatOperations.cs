@@ -10,7 +10,7 @@ namespace SamplesCore;
 ///
 /// </summary>
 [SampleCategory(SampleCategory.Core)]
-class MatOperations : ConsoleTestBase
+sealed class MatOperations : ConsoleTestBase
 {
     public override void RunTest(DisplayHelper display)
     {

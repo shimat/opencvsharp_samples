@@ -11,7 +11,7 @@ namespace SamplesCore;
 /// </summary>
 /// <remarks>https://docs.opencv.org/4.x/dd/d6a/classcv_1_1KalmanFilter.html</remarks>
 [SampleCategory(SampleCategory.Video)]
-class KalmanFilterSample : ConsoleTestBase
+sealed class KalmanFilterSample : ConsoleTestBase
 {
     private const int Width = 640;
     private const int Height = 640;

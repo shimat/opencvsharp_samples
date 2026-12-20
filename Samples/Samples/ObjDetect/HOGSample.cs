@@ -11,7 +11,7 @@ namespace SamplesCore;
 /// samples/c/peopledetect.c
 /// </summary>
 [SampleCategory(SampleCategory.ObjDetect)]
-internal class HOGSample : ConsoleTestBase
+internal sealed class HOGSample : ConsoleTestBase
 {
     public override void RunTest(DisplayHelper display)
     {

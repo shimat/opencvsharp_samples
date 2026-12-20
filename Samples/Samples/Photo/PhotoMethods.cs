@@ -9,7 +9,7 @@ namespace SamplesCore;
 /// sample of photo module methods
 /// </summary>
 [SampleCategory(SampleCategory.Photo)]
-class PhotoMethods : ConsoleTestBase
+sealed class PhotoMethods : ConsoleTestBase
 {
     public override void RunTest(DisplayHelper display)
     {

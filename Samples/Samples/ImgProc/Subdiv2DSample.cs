@@ -10,7 +10,7 @@ namespace SamplesCore;
 /// cv::Subdiv2D test
 /// </summary>
 [SampleCategory(SampleCategory.ImgProc)]
-class Subdiv2DSample : ConsoleTestBase
+sealed class Subdiv2DSample : ConsoleTestBase
 {
     public override void RunTest(DisplayHelper display)
     {

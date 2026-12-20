@@ -11,7 +11,7 @@ namespace SamplesCore;
 /// http://www.prism.gatech.edu/~ahuaman3/docs/OpenCV_Docs/tutorials/nonfree_1/nonfree_1.html
 /// </summary>
 [SampleCategory(SampleCategory.Features2D)]
-class SiftSurfSample : ConsoleTestBase
+sealed class SiftSurfSample : ConsoleTestBase
 {
     public override void RunTest(DisplayHelper display)
     {
@@ -22,7 +22,7 @@ class SiftSurfSample : ConsoleTestBase
         MatchBySurf(src1, src2, display);
     }
 
-    private void MatchBySift(Mat src1, Mat src2, DisplayHelper display)
+    private static void MatchBySift(Mat src1, Mat src2, DisplayHelper display)
     {
         using var gray1 = new Mat();
         using var gray2 = new Mat();
@@ -54,7 +54,7 @@ class SiftSurfSample : ConsoleTestBase
             ("SIFT matching (by BFMather)", bfView), ("SIFT matching (by FlannBasedMatcher)", flannView));
     }
 
-    private void MatchBySurf(Mat src1, Mat src2, DisplayHelper display)
+    private static void MatchBySurf(Mat src1, Mat src2, DisplayHelper display)
     {
         using var gray1 = new Mat();
         using var gray2 = new Mat();

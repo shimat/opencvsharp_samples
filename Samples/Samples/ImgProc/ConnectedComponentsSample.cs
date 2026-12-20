@@ -10,7 +10,7 @@ namespace SamplesCore;
 ///
 /// </summary>
 [SampleCategory(SampleCategory.ImgProc)]
-class ConnectedComponentsSample : ConsoleTestBase
+sealed class ConnectedComponentsSample : ConsoleTestBase
 {
     public override void RunTest(DisplayHelper display)
     {

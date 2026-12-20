@@ -4,7 +4,7 @@ using OpenCvSharp.WpfExtensions;
 
 namespace Samples.Windows;
 
-class MatToWriteableBitmap : ISample
+sealed class MatToWriteableBitmap : ISample
 {
     public void Run()
     {
