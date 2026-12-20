@@ -41,7 +41,8 @@ class KAZESample2 : ConsoleTestBase
         var scene = new List<Point2f>();
         var goodMatchesList = new List<DMatch>();
         //iterate through the mask only pulling out nonzero items because they're matches
-        var maskRows2 = mask.AsRows<byte>();
+        using var maskView = mask.AsView<byte>();
+        var maskRows2 = maskView.AsRows();
         int maskRows = mask.Rows;
         for (int i = 0; i < maskRows; i++)
         {

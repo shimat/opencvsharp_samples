@@ -48,7 +48,8 @@ class PixelAccess : ConsoleTestBase
     private void GenericIndexer()
     {
         using var mat = new Mat(ImagePath.Hand, ImreadModes.Color);
-        var matRows = mat.AsRows<Vec3b>();
+        using var matView = mat.AsView<Vec3b>();
+        var matRows = matView.AsRows();
         int height = mat.Height;
         int width = mat.Width;
         for (int y = 0; y < height; y++)
