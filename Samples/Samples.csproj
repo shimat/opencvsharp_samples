@@ -13,7 +13,6 @@
     <GenerateAssemblyProductAttribute>false</GenerateAssemblyProductAttribute>
     <LangVersion>12</LangVersion>
     <NoWarn>IDE0130;</NoWarn>
-    <AnalysisMode>recommended</AnalysisMode>
   </PropertyGroup>
 
   <ItemGroup>

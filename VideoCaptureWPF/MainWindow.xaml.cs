@@ -11,59 +11,43 @@ namespace VideoCaptureWPF;
 /// </summary>
 public partial class MainWindow : System.Windows.Window
 {
-    private readonly VideoCapture capture;
-    private readonly CascadeClassifier cascadeClassifier;
-
-    private readonly BackgroundWorker bkgWorker;
-
     public MainWindow()
     {
         InitializeComponent();
-
-        capture = new VideoCapture();
-        cascadeClassifier = new CascadeClassifier("haarcascade_frontalface_default.xml");
-
-        bkgWorker = new BackgroundWorker { WorkerSupportsCancellation = true };
-        bkgWorker.DoWork += Worker_DoWork;
-        bkgWorker.RunWorkerCompleted += Worker_RunWorkerCompleted;
-
         Loaded += MainWindow_Loaded;
-        Closing += MainWindow_Closing;
     }
 
     private void MainWindow_Loaded(object? sender, System.Windows.RoutedEventArgs e)
     {
-        capture.Open(0, VideoCaptureAPIs.ANY);
-        if (!capture.IsOpened())
+        Loaded -= MainWindow_Loaded;
+        var worker = new BackgroundWorker { WorkerSupportsCancellation = true };
+        void CancelCapture(object? sender, System.EventArgs args) => worker.CancelAsync();
+
+        Closed += CancelCapture;
+        worker.DoWork += Worker_DoWork;
+        worker.RunWorkerCompleted += (_, args) =>
         {
-            Close();
-            return;
-        }
-
-        bkgWorker.RunWorkerAsync();
-    }
-
-    private void MainWindow_Closing(object? sender, CancelEventArgs e)
-    {
-        // The worker may still be using capture/cascadeClassifier at this point; actually
-        // dispose them once it has observed cancellation and fully exited (see
-        // Worker_RunWorkerCompleted), not immediately here.
-        bkgWorker.CancelAsync();
-    }
-
-    private void Worker_RunWorkerCompleted(object? sender, RunWorkerCompletedEventArgs e)
-    {
-        capture.Dispose();
-        cascadeClassifier.Dispose();
+            Closed -= CancelCapture;
+            worker.Dispose();
+            if (args.Error != null && IsVisible)
+                Close();
+        };
+        worker.RunWorkerAsync();
     }
 
     private void Worker_DoWork(object? sender, DoWorkEventArgs e)
     {
         if (sender is not BackgroundWorker worker)
+            return;
+
+        using var capture = new VideoCapture(0, VideoCaptureAPIs.ANY);
+        if (!capture.IsOpened())
         {
+            Dispatcher.Invoke(Close);
             return;
         }
 
+        using var cascadeClassifier = new CascadeClassifier("haarcascade_frontalface_default.xml");
         while (!worker.CancellationPending)
         {
             using var frameMat = capture.RetrieveMat();
