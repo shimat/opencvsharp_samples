@@ -9,12 +9,12 @@ namespace SamplesCore;
 [SampleCategory(SampleCategory.Dnn)]
 class DnnSuperresSample : ConsoleTestBase
 {
-    // https://github.com/Saafke/FSRCNN_Tensorflow/tree/master/models
-    private const string ModelFileName = "Data/Model/FSRCNN_x4.pb";
+    // https://github.com/opencv/opencv_extra/blob/5.1.0/testdata/cv/dnn_superres/FSRCNN_x3.onnx
+    private const string ModelFileName = "Data/Model/FSRCNN_x3.onnx";
 
     public override void RunTest(DisplayHelper display)
     {
-        using var dnn = new DnnSuperResImpl("fsrcnn", 4);
+        using var dnn = new DnnSuperResImpl("fsrcnn", 3);
         dnn.ReadModel(ModelFileName);
 
         using var src = new Mat(ImagePath.Mandrill, ImreadModes.Color);
